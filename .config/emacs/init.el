@@ -706,6 +706,8 @@ Same as tig's palette-0 to palette-13.")
       index-alist))
   (defun rails-schema-imenu-setup ()
     "Setup imenu for Ruby on Rails schema.rb."
+    ;; Eglot on Emacs 31 overrides imenu-create-index-function unconditionally
+    (setq-local eglot-stay-out-of '(imenu))
     (setq-local imenu-create-index-function 'rails-schema-imenu-create-index))
   (add-hook 'ruby-ts-mode-hook
     (lambda ()
