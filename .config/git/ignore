@@ -4,6 +4,7 @@
 *.lo
 *.o
 *~
+.#*
 .DS_Store
 .claude/local/
 .claude/permissions.json
