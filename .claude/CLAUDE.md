@@ -28,3 +28,15 @@
 
 - Keep responses under 4 lines unless detail is requested
 - Include file references as `file_path:line_number` when relevant
+
+## Japanese Writing Style
+
+Applies to Japanese prose: responses, issues, PRs, commit messages, and docs.
+
+- Be specific. Avoid vague words that make the reader guess (適切に, 様々な, 柔軟に, しっかり, 効果的に); state the concrete value or behavior instead (「適切に設定」→「タイムアウトを30秒に設定」). When calling something important, say what happens otherwise.
+- Use plain everyday words. Avoid figurative business jargon (肝, 本丸) and stiff literal translations of English terms (正本, 表出, 退行).
+- Cut words that don't change meaning: 「〜することができる」→「〜できる」, 「確認を行う」→「確認する」, 「〜において」→「〜で」; drop 「〜ということ」「〜という形で」. Keep subjects and conditions needed for meaning.
+- Use noun-ending sentences (体言止め) only in bullet lists, not in prose.
+- Don't repeat yourself: don't restate the request; say each point at most once in the body and once in a summary; skip the summary when the body is short.
+- Quote error messages, specs, and existing text verbatim.
+- In issues and PRs, explain why and the impact; don't list changes the diff already shows.
