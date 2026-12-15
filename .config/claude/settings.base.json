@@ -15,6 +15,13 @@
       "Bash(rg *)"
     ]
   },
+  "sandbox": {
+    "filesystem": {
+      "allowRead": [
+        "~/.ssh"
+      ]
+    }
+  },
   "hooks": {
     "Notification": [
       {
