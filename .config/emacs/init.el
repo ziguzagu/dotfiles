@@ -169,17 +169,6 @@
   :hook
   (emacs-lisp-mode . rainbow-mode))
 
-(use-package tramp
-  :ensure nil
-  :custom
-  (tramp-default-method "rsync")
-  ;; Improve tramp performance:
-  ;; * https://www.gnu.org/software/emacs/manual/html_node/tramp/Frequently-Asked-Questions.html
-  ;; * https://www.gnu.org/software/tramp/tramp-emacs.html
-  (tramp-verbose 1)
-  (tramp-completion-reread-directory-timeout nil)
-  (tramp-chunksize 500))
-
 (use-package unkillable-scratch
   :ensure t
   :config
@@ -284,10 +273,6 @@
   (kept-new-versions 5)
   (kept-old-versions 1)
   (delete-old-versions t)
-  ;; Find .dir-locals.el in remote hosts by tramp
-  (enable-remote-dir-locals t)
-  ;; Improve tramp performance: https://www.gnu.org/software/emacs/manual/html_node/tramp/Frequently-Asked-Questions.html
-  (remote-file-name-inhibit-locks t)
   :config
   ;; I don't want to see backup files in the same directory
   (let ((my-backup-dir (expand-file-name (format "emacs%d/backup" (user-uid)) temporary-file-directory)))
@@ -502,8 +487,6 @@
   :custom
   (vc-follow-symlinks t)
   (vc-make-backup-files t)
-  ;; Limit vc backends to Git only to improve performance of tramp:)
-  ;; https://www.gnu.org/software/emacs/manual/html_node/tramp/Frequently-Asked-Questions.html
   (vc-handled-backends '(Git))
   :config
   (defun my:tig-current-file ()
