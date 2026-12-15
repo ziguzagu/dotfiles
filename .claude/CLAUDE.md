@@ -6,6 +6,14 @@
 - Install development tools with Homebrew
 - Use rbenv (`.ruby-version`), tfenv (`.terraform-version`), and nvm (`.nvmrc`) instead of system Ruby, Terraform, and Node.js
 
+## Development Principles
+
+- Maintainability comes first, and the most maintainable option is having nothing to maintain. Before adding code, config, or a dependency, check whether the need can be met without it, and say so if it can
+- Prefer a simple solution with a stated limitation over one that handles every case
+- When a change leaves code or config unused, delete it as part of the same task. Report unrelated dead code instead of deleting it
+- Split commits by purpose; don't mix refactoring with behavior changes
+- When choosing between options, start from one clear side, not a compromise that keeps both open. Pick the side that is simpler and easier to back out of, and state what result would make us go further or turn back
+
 ## Code Style
 
 - No unnecessary comments unless explicitly requested
