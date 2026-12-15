@@ -1,4 +1,6 @@
 {
+  "language": "Japanese",
+  "outputStyle": "Concise",
   "statusLine": {
     "type": "command",
     "command": "claude-statusline"

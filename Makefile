@@ -32,18 +32,10 @@ ghostty-terminfo: ## Register Ghostty's terminfo entry into ~/.terminfo so it re
 
 claude: ## Merge base Claude Code settings into ~/.claude/settings.json
 	@mkdir -p $(HOME)/.claude
-	@base=$(basedir).config/claude/settings.base.json; \
-	if [ -f $(HOME)/.claude/settings.json ]; then \
-		jq -s '.[0] as $$orig | .[1] as $$base | $$orig \
-			| .permissions.allow = ((.permissions.allow // []) + ($$base.permissions.allow // []) | unique) \
-			| .hooks.Notification = ((.hooks.Notification // []) + ($$base.hooks.Notification // []) | unique) \
-			| .sandbox.filesystem.allowRead = ((.sandbox.filesystem.allowRead // []) + ($$base.sandbox.filesystem.allowRead // []) | unique) \
-			| .statusLine = ($$base.statusLine // .statusLine)' \
-			$(HOME)/.claude/settings.json $$base > $(HOME)/.claude/settings.json.tmp && \
-		mv $(HOME)/.claude/settings.json.tmp $(HOME)/.claude/settings.json; \
-	else \
-		jq . $$base > $(HOME)/.claude/settings.json; \
-	fi
+	@settings=$(HOME)/.claude/settings.json; \
+	[ -f $$settings ] || echo '{}' > $$settings; \
+	jq -s '.[0] * .[1]' $$settings $(basedir).config/claude/settings.base.json > $$settings.tmp && \
+	mv $$settings.tmp $$settings
 	@echo "Claude Code settings merged."
 
 check-deadlinks: ## Check for broken symlinks pointing to this repository
