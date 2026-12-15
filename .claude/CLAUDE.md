@@ -23,6 +23,7 @@
 ## Tool Preferences
 
 - **GitHub**: Use `gh` command for all github.com URLs and operations (issues, PRs, repos, etc.) instead of WebFetch
+- **Git**: Commit signing and SSH authentication go through the 1Password agent, whose socket the Bash sandbox blocks. Run commands that sign or talk to a remote (`git commit`, `git rebase`, `git tag -s`, `git push`, `git fetch`, `git pull`) outside the sandbox on the first attempt
 
 ## Communication Style
 
