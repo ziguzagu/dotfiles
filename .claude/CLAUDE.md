@@ -2,33 +2,18 @@
 
 ## Development Environment
 
-- **Platform**: macOS with BSD commands (not GNU)
-- **Shell**: zsh with syntax highlighting and completions
-- **Terminal**: Ghostty with 24-bit color support
-- **Editor**: Emacs with extensive language support
-- **Package Manager**: Homebrew preferred for development tools
-- **Version Control**: Git with delta integration
-- **Version Managers**: rbenv (Ruby), tfenv (Terraform), nvm (Node.js)
-  - Use version managers instead of system packages
-  - Project `.tool-versions`, `.ruby-version`, `.node-version` files take precedence
+- `sed`, `date`, `stat` etc. are BSD versions, but `ls` is aliased to GNU `gls`
+- Install development tools with Homebrew
+- Use rbenv (`.ruby-version`), tfenv (`.terraform-version`), and nvm (`.nvmrc`) instead of system Ruby, Terraform, and Node.js
 
-## Code Style Standards
+## Code Style
 
-- Follow `.editorconfig` settings when available
-- Use 2 spaces for indentation (except Makefiles which use tabs)
-- Ensure UTF-8 encoding and LF line endings
-- Always include final newline in files
 - No unnecessary comments unless explicitly requested
 
 ## Tool Preferences
 
 - **GitHub**: Use `gh` command for all github.com URLs and operations (issues, PRs, repos, etc.) instead of WebFetch
 - **Git**: Commit signing and SSH authentication go through the 1Password agent, whose socket the Bash sandbox blocks. Run commands that sign or talk to a remote (`git commit`, `git rebase`, `git tag -s`, `git push`, `git fetch`, `git pull`) outside the sandbox on the first attempt
-
-## Communication Style
-
-- Keep responses under 4 lines unless detail is requested
-- Include file references as `file_path:line_number` when relevant
 
 ## Japanese Writing Style
 
