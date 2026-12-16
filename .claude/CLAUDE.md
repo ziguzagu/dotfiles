@@ -8,15 +8,14 @@
 
 ## Development Principles
 
-- Maintainability comes first, and the most maintainable option is having nothing to maintain. Before adding code, config, or a dependency, check whether the need can be met without it, and say so if it can
-- Prefer a simple solution with a stated limitation over one that handles every case
+- Before adding code, config, or a dependency, check whether the need can be met without it, and say so if it can. The most maintainable option is having nothing to maintain
+- Prefer a simple solution with a stated limitation over one that handles every case, as long as the uncovered cases cause no real harm today. State the limitation in the PR or issue
 - When a change leaves code or config unused, delete it as part of the same task. Report unrelated dead code instead of deleting it
-- Split commits by purpose; don't mix refactoring with behavior changes
-- When choosing between options, start from one clear side, not a compromise that keeps both open. Pick the side that is simpler and easier to back out of, and state what result would make us go further or turn back
-
-## Code Style
-
-- No unnecessary comments unless explicitly requested
+- Don't write a comment that would have to be updated on its own, with no change needed in the code it sits on (lists of callers, values defined elsewhere, the progress of an issue or another system). A comment on why the code is the way it is, including an external quirk it works around, is fine
+- Don't copy an existing pattern that makes code harder to read just because it is already there. Refactor the part you would have copied in an earlier commit, and report the rest
+- Split commits by purpose, and separate what a reviewer can skim from what needs careful review. Put the skimmable commits first (refactoring, renames, tests for existing behavior) and the behavior change last. Reading the subjects in order should show where the change is heading
+- When choosing between options, commit to one instead of proposing or building something that keeps several alive (a flag, an extra layer, a parallel implementation). Pick the simpler one; if equally simple, the one cheaper to drop. State what result would make us go further with it and what would make us drop it. This keeps the next decision to "how far" or "keep or drop", never "which way"
+- Treat requirements in an issue as a starting point chosen the same way. If one doesn't hold during implementation, raise it with the reason and an alternative instead of silently following or deviating
 
 ## Tool Preferences
 
