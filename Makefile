@@ -38,6 +38,12 @@ claude: ## Merge base Claude Code settings into ~/.claude/settings.json
 	mv $$settings.tmp $$settings
 	@echo "Claude Code settings merged."
 
+claude-diff: ## Show what make claude would change in ~/.claude/settings.json
+	@current=$$(cat $(HOME)/.claude/settings.json 2>/dev/null || echo '{}'); \
+	before=$$(jq -S . <<< "$$current") && \
+	after=$$(jq -S -s '.[0] * .[1]' - $(basedir).config/claude/settings.base.json <<< "$$current") && \
+	{ diff -u -L current -L merged <(echo "$$before") <(echo "$$after") && echo "No changes." || [ $$? -eq 1 ]; }
+
 check-deadlinks: ## Check for broken symlinks pointing to this repository
 	@echo "Checking for dead symlinks pointing to $(basedir)..."; \
 	deadlinks=$$(find $(HOME)/.config $(HOME)/.local -type l 2>/dev/null; \
