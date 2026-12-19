@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Claude Code status line
-# Renders cwd + git status + model name, context usage and effort, styled after my zsh prompt.
+# Renders cwd + git status + model name, context usage, effort, and session and weekly usage, styled after my zsh prompt.
 #
 # Setup: referenced from ~/.claude/settings.json statusLine (see `make claude`)
 set -eu -o pipefail
@@ -10,6 +10,8 @@ dir=$(echo "$input" | jq -r '.workspace.current_dir')
 model=$(echo "$input" | jq -r '.model.display_name')
 pct=$(echo "$input" | jq -r '(.context_window.used_percentage // 0) | floor')
 effort=$(echo "$input" | jq -r '.effort.level // empty')
+session=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty | floor')
+weekly=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty | floor')
 e=$(printf '\033')
 
 cd "$dir" 2>/dev/null || true
@@ -47,6 +49,8 @@ done
 
 info="${model} [${bar}] ${pct}%"
 if [ -n "$effort" ]; then info+=" | effort: ${effort}"; fi
+if [ -n "$session" ]; then info+=" | session: ${session}%"; fi
+if [ -n "$weekly" ]; then info+=" | weekly: ${weekly}%"; fi
 
 base=$(basename "$dir")
 printf '%s\n' "${e}[2m${base}${gitinfo} | ${info}${e}[0m"
