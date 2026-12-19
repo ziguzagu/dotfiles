@@ -1,0 +1,8 @@
+-- Migrated from ~/.config/tmux/tmux.conf (prefix ctrl+t)
+rex.bind("ctrl+t>c", "client.tab.new")
+rex.bind("ctrl+t>shift+r", "client.config.reload")
+rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
+rex.bind("ctrl+t>shift+k", "client.tab.close")
+rex.bind("ctrl+t>s", "pane.split", { direction = "down" })
+rex.bind("ctrl+t>v", "pane.split", { direction = "right" })
+rex.bind("ctrl+t>shift+v", "pane.split", { direction = "right" })
