@@ -338,10 +338,16 @@ bindkey '^xj' fzf-jump-directory
 
 # print the visible screen and the last 40 lines of scrollback of the current pane
 capture-pane() {
-    tmux capture-pane -p -S -40
+    # Check TMUX first: a tmux server started inside Rex inherits REX_BLOCK
+    if [[ -n $TMUX ]]; then
+        tmux capture-pane -p -S -40
+    elif [[ -n $REX_BLOCK ]]; then
+        # rex capture prints the whole scrollback and has no start line option like tmux's -S
+        rex capture --trim --unwrap | tail -n $((LINES + 40))
+    fi
 }
 
-# find a string from current tmux pane
+# find a string from current tmux or Rex pane
 fzf-find-strings-from-pane() {
     local -a strings=($(capture-pane | words | fzf --reverse +m -e --tiebreak=index))
     LBUFFER+=$strings
