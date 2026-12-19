@@ -336,14 +336,19 @@ fzf-jump-directory() {
 zle -N fzf-jump-directory
 bindkey '^xj' fzf-jump-directory
 
+# print the visible screen and the last 40 lines of scrollback of the current pane
+capture-pane() {
+    tmux capture-pane -p -S -40
+}
+
 # find a string from current tmux pane
-fzf-find-strings-from-tmux-pane() {
-    local -a strings=($(tmux capture-pane -p -S -40 | words | fzf --reverse +m -e --tiebreak=index))
+fzf-find-strings-from-pane() {
+    local -a strings=($(capture-pane | words | fzf --reverse +m -e --tiebreak=index))
     LBUFFER+=$strings
     zle reset-prompt
 }
-zle -N fzf-find-strings-from-tmux-pane
-bindkey '^o' fzf-find-strings-from-tmux-pane
+zle -N fzf-find-strings-from-pane
+bindkey '^o' fzf-find-strings-from-pane
 
 ########################################
 ## Misc
