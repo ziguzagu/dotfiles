@@ -5,7 +5,6 @@ rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
 rex.bind("ctrl+t>shift+k", "client.tab.close")
 rex.bind("ctrl+t>s", "pane.split", { direction = "down" })
 rex.bind("ctrl+t>v", "pane.split", { direction = "right" })
-rex.bind("ctrl+t>shift+v", "pane.split", { direction = "right" })
 
 -- Copy mode with tmux's emacs keys (mode-keys emacs), since Rex's own copy mode keys are vi-like
 rex.bind("ctrl+t>[", "pane.copy_mode.enter")
