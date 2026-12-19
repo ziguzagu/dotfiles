@@ -52,6 +52,9 @@ if [[ -f "/opt/homebrew/opt/nvm/nvm.sh" ]]; then
   source "/opt/homebrew/opt/nvm/nvm.sh"
   source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
 fi
+if [[ -n "$REX_BIN_DIR" ]]; then
+    path=("$REX_BIN_DIR" $path)
+fi
 typeset -U PATH
 
 # Environment Variables
