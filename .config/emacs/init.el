@@ -734,7 +734,7 @@ Same as tig's palette-0 to palette-13.")
   (projectile-rails-global-mode))
 
 (use-package slim-mode
-  :vc (:url "https://github.com/slim-template/emacs-slim" :rev :newest :branch "master"))
+  :vc (:url "https://github.com/slim-template/emacs-slim" :rev "fa7486f4797526264b0f936e289cd9a21f28867e"))
 
 (use-package cperl-mode
   :ensure nil
