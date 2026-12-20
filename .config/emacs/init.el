@@ -306,11 +306,6 @@
   :config
   (popwin-mode 1))
 
-(use-package expand-region
-  :ensure t
-  :bind (("C-]" . er/expand-region)
-          ("M-]" . er/contract-region)))
-
 (use-package multiple-cursors
   :ensure t
   :bind (("C-M-c" . mc/edit-lines)
