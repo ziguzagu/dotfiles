@@ -2,6 +2,9 @@
 
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
+;; MELPA numbers its builds by date, which outranks any release number, so
+;; without priorities it wins over the signed releases of GNU/NonGNU ELPA.
+(setopt package-archive-priorities '(("gnu" . 1) ("nongnu" . 1)))
 
 (eval-when-compile
   (setq use-package-enable-imenu-support t)
@@ -338,7 +341,8 @@
   (yas-global-mode 1))
 
 (use-package yasnippet-snippets
-  :ensure t)
+  :ensure t
+  :pin "melpa")
 
 (use-package corfu
   :ensure t
