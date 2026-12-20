@@ -13,6 +13,7 @@ brew 'gh'
 brew 'ghq'
 brew 'git'
 brew 'git-delta'
+brew 'gnupg' # Lets Emacs verify GNU ELPA and NonGNU ELPA signatures
 brew 'gopls'
 brew 'hugo'
 brew 'jq'
