@@ -4,7 +4,7 @@
 
 - `sed`, `date`, `stat` etc. are BSD versions, but `ls` is aliased to GNU `gls`
 - Install development tools with Homebrew
-- Use rbenv (`.ruby-version`), tfenv (`.terraform-version`), and nvm (`.nvmrc`) instead of system Ruby, Terraform, and Node.js
+- Use rbenv (`.ruby-version`) and tfenv (`.terraform-version`) instead of system Ruby and Terraform
 
 ## Development Principles
 

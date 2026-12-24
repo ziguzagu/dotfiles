@@ -47,11 +47,6 @@ autoload -Uz add-zsh-hook
 if [[ -x "$(which rbenv)" ]]; then
     eval "$(rbenv init -)"
 fi
-if [[ -f "/opt/homebrew/opt/nvm/nvm.sh" ]]; then
-  export NVM_DIR="${XDG_DATA_HOME}/nvm"
-  source "/opt/homebrew/opt/nvm/nvm.sh"
-  source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-fi
 if [[ -n "$REX_BIN_DIR" ]]; then
     path=("$REX_BIN_DIR" $path)
 fi
